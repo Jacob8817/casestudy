@@ -1,5 +1,60 @@
 # CS16 Medical Digital Twin
 
+**Anatomy-aware 3D CT segmentation, uncertainty analysis and patient-specific reconstruction**
+
+A research framework for reproducible medical image segmentation and geometry-aware 3D reconstruction. The repository traces the development of a multi-organ CT pipeline through dataset auditing, leakage-aware preprocessing, staged MONAI training, uncertainty analysis and brain–skull reconstruction experiments.
+
+## Research workflow
+
+```mermaid
+flowchart LR
+    CT[CT volumes] --> AUDIT[Dataset audit and split manifest]
+    AUDIT --> PRE[Preprocessing and spatial QA]
+    PRE --> SEG[3D segmentation]
+    SEG --> UNC[Uncertainty and geometry verification]
+    UNC --> MESH[3D reconstruction and visualization]
+```
+
+## Research components
+
+| Component | Focus |
+| --- | --- |
+| Data integrity | CT and mask audits, official split preservation, checksums and geometry validation |
+| Segmentation | MONAI 3D U-Net, staged training and brain–skull ablation experiments |
+| Reconstruction | Surface extraction, interactive 3D visualization and anatomical geometry checks |
+| Uncertainty | Model probability analysis and patient-matched surface confidence |
+| Reproducibility | Versioned configurations, notebook experiments, tests and machine-readable reports |
+
+**Technology stack:** Python, PyTorch, MONAI, NumPy, NiBabel, CUDA, Jupyter and Git LFS.
+
+## Repository guide
+
+- `configs/` — dataset, model, preprocessing and training configurations.
+- `scripts/` — dataset validation, notebook construction and verification utilities.
+- `tests/` — automated regression and data-contract tests.
+- `data/splits/` — locked dataset manifest.
+- Numbered notebooks — training, reconstruction, benchmark and anatomy-aware experiments.
+- [Data and artifact retrieval instructions](GITHUB_UPLOAD_NOTES.md) — Git LFS and excluded dataset requirements.
+- [Project workflow](PROJECT_FLOWCHART.md) — detailed pipeline overview.
+
+## Quick start
+
+```bash
+git lfs install
+git clone https://github.com/Jacob8817/casestudy.git
+cd casestudy
+```
+
+The full TotalSegmentator dataset is not included. Obtain it from its authorized source and configure its location locally. Follow the environment, GPU verification and dataset-audit instructions below before launching experiments. Git LFS objects may be large; retrieve only the artifacts needed for authorized research.
+
+## Research and clinical limitations
+
+This is a research prototype, not a validated clinical system. Geometry verification, segmentation metrics and confidence visualization are not equivalent to clinical accuracy or patient safety. Use only data that you have permission to access and redistribute; verify applicable ethics, anonymization and licensing requirements before sharing patient-derived artifacts.
+
+## Detailed reproducibility guide
+
+The following sections preserve the original experiment-specific documentation. Early preflight statements describe their historical phase, not the status of later completed training or reconstruction experiments.
+
 ## Patient skull verification
 
 The CASE_001 patient reconstruction and the historical s0346 confidence display belong to different patients. The corrected workflow preserves the native anatomical surface and attaches patient-matched model confidence without deleting low-confidence anatomy.
